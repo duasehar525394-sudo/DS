@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Categories from "./components/Categories";
+import BestSellers from "./components/BestSellers";
 import Product from "./components/Product";
 import Contact from "./components/Contact";
 import Cart from "./components/Cart";
@@ -64,7 +65,7 @@ function App() {
 
       <Hero />
       <Categories />
-
+      <BestSellers addToCart={addToCart} />
       <Product addToCart={addToCart} searchTerm={searchTerm} />
       <Contact />
 

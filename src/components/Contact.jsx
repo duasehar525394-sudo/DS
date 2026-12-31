@@ -21,21 +21,30 @@ function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="contact-content">
-        <span className="section-label">GET IN TOUCH</span>
-        <h2 className="section-title">We'd Love to Hear From You</h2>
-        <p className="section-description">
-          Have a question about our collection or need help with an order?
-          We'd be happy to hear from you.
-        </p>
+        <div className="contact-copy">
+          <span className="section-label">GET IN TOUCH</span>
+          <h2 className="section-title">We'd Love to Hear From You</h2>
+          <p className="section-description">
+            Have a question about our collection or need help with an order?
+            Our team will be happy to help.
+          </p>
 
-        <div className="contact-details">
-          <p>
-            <strong>Email:</strong>{" "}
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-          </p>
-          <p>
-            <strong>Instagram:</strong> @dsfashion
-          </p>
+          <div className="contact-details">
+            <div>
+              <span>Email</span>
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </div>
+            <div>
+              <span>Instagram</span>
+              <a
+                href="https://www.instagram.com/dsfashion"
+                target="_blank"
+                rel="noreferrer"
+              >
+                @dsfashion
+              </a>
+            </div>
+          </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>

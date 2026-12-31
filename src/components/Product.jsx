@@ -5,6 +5,8 @@ import "./Product.css";
 function Product({ addToCart, searchTerm = "" }) {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [quantities, setQuantities] = useState({});
+  const featuredProductIds = [16, 20, 22, 25, 10, 12];
+  const bestSellerProductIds = [1, 3, 4, 5];
 
   function getQuantity(product) {
     return quantities[product.id] ?? 1;
@@ -126,11 +128,117 @@ function Product({ addToCart, searchTerm = "" }) {
       price: 1799,
       image: "/files/Celestial Gold Ring on Cream Fabric.png",
     },
+    {
+      id: 19,
+      name: "Ivory Corduroy Wide-Leg Pants",
+      price: 3499,
+      image: "/files/Ivory Corduroy Wide-Leg Pants Display.png",
+    },
+    {
+      id: 20,
+      name: "Elegant Chocolate Cape Coat",
+      price: 6999,
+      image: "/files/Elegant Chocolate Cape Coat Display.png",
+    },
+    {
+      id: 21,
+      name: "Wavy Colorblock Hoodie",
+      price: 3999,
+      image: "/files/Wavy Colorblock Hoodie Display.png",
+    },
+    {
+      id: 22,
+      name: "Vintage Floral Dress",
+      price: 4499,
+      image: "/files/Vintage Floral Dress Display.png",
+    },
+    {
+      id: 23,
+      name: "Cozy Brown Double-Breasted Coat",
+      price: 6499,
+      image: "/files/Cozy Brown Double-Breasted Coat Display.png",
+    },
+    {
+      id: 24,
+      name: "Elegant Plaid Scarf",
+      price: 1799,
+      image: "/files/Elegant Plaid Scarf Display.png",
+    },
+    {
+      id: 25,
+      name: "Warm Brown Newsboy Cap",
+      price: 1999,
+      image: "/files/Warm Brown Newsboy Cap Display.png",
+    },
+    {
+      id: 26,
+      name: "Cream Wide-Leg Trousers",
+      price: 3299,
+      image: "/files/Cream Wide-Leg Trousers Display.png",
+    },
+    {
+      id: 27,
+      name: "Elegant Cream Handbag",
+      price: 4499,
+      image: "/files/Elegant Cream Handbag Still Life.png",
+    },
   ];
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const featuredProducts = featuredProductIds
+    .map((id) => products.find((product) => product.id === id))
+    .filter(Boolean);
+  const matchesSearch = (product) =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase());
+  const filteredFeaturedProducts = featuredProducts.filter(matchesSearch);
+  const filteredAllProducts = products.filter(matchesSearch);
+
+  function renderProductCards(productList) {
+    return productList.map((product) => (
+      <article className="product-card" key={product.id}>
+        <div className="product-image">
+          {bestSellerProductIds.includes(product.id) && (
+            <span className="product-best-seller-badge">Best Seller</span>
+          )}
+          <img src={product.image} alt={product.name} />
+          <button
+            className="quick-view-button"
+            type="button"
+            onClick={() => setQuickViewProduct(product)}
+          >
+            Quick view
+          </button>
+        </div>
+        <h3>{product.name}</h3>
+        <p>Rs. {product.price.toLocaleString("en-PK")}</p>
+        <div className="product-card-actions">
+          <div className="product-quantity-controls">
+            <button
+              type="button"
+              aria-label={`Decrease ${product.name} quantity`}
+              disabled={getQuantity(product) === 1}
+              onClick={() => updateQuantity(product, -1)}
+            >
+              -
+            </button>
+            <span aria-live="polite">{getQuantity(product)}</span>
+            <button
+              type="button"
+              aria-label={`Increase ${product.name} quantity`}
+              onClick={() => updateQuantity(product, 1)}
+            >
+              +
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => addToCart(product, getQuantity(product))}
+          >
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    ));
+  }
 
   useEffect(() => {
     if (!quickViewProduct) {
@@ -153,54 +261,26 @@ function Product({ addToCart, searchTerm = "" }) {
       <p className="section-description">Timeless pieces. Everyday style.</p>
 
       <div className="product-container">
-        {filteredProducts.length === 0 ? (
+        {filteredFeaturedProducts.length === 0 ? (
           <p className="no-products-found" aria-live="polite">
             No products found.
           </p>
         ) : (
-          filteredProducts.map((product) => (
-            <article className="product-card" key={product.id}>
-              <div className="product-image">
-                <img src={product.image} alt={product.name} />
-                <button
-                  className="quick-view-button"
-                  type="button"
-                  onClick={() => setQuickViewProduct(product)}
-                >
-                  Quick view
-                </button>
-              </div>
-              <h3>{product.name}</h3>
-              <p>Rs. {product.price.toLocaleString("en-PK")}</p>
-              <div className="product-card-actions">
-                <div className="product-quantity-controls">
-                  <button
-                    type="button"
-                    aria-label={`Decrease ${product.name} quantity`}
-                    disabled={getQuantity(product) === 1}
-                    onClick={() => updateQuantity(product, -1)}
-                  >
-                    -
-                  </button>
-                  <span aria-live="polite">{getQuantity(product)}</span>
-                  <button
-                    type="button"
-                    aria-label={`Increase ${product.name} quantity`}
-                    onClick={() => updateQuantity(product, 1)}
-                  >
-                    +
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => addToCart(product, getQuantity(product))}
-                >
-                Add to Cart
-                </button>
-              </div>
-            </article>
-          ))
+          renderProductCards(filteredFeaturedProducts)
         )}
+      </div>
+
+      <div className="all-products-section" id="all-products">
+        <h2 className="section-title">Shop All Products</h2>
+        <div className="product-container">
+          {filteredAllProducts.length === 0 ? (
+            <p className="no-products-found" aria-live="polite">
+              No products found.
+            </p>
+          ) : (
+            renderProductCards(filteredAllProducts)
+          )}
+        </div>
       </div>
 
       {quickViewProduct && (

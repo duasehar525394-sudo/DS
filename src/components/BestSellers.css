@@ -1,0 +1,128 @@
+.best-sellers {
+  padding: var(--section-padding) 7%;
+  border-top: 1px solid var(--nav-border);
+  text-align: center;
+  background-color: var(--bg-light);
+}
+
+.best-sellers .section-label {
+  margin: 0 0 10px;
+}
+
+.best-sellers .section-title {
+  margin: 0;
+  font-size: 30px;
+}
+
+.best-sellers .section-description {
+  margin: 10px 0 35px;
+  font-size: 14px;
+}
+
+.best-seller-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.best-seller-card {
+  padding: 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.best-seller-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgb(73 55 47 / 14%);
+}
+
+.best-seller-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.best-seller-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.best-seller-card:hover .best-seller-image img {
+  transform: scale(1.035);
+}
+
+.best-seller-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background-color: var(--espresso);
+  color: var(--bg-card);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.best-seller-card h3 {
+  min-height: 38px;
+  margin: 15px 0 8px;
+  color: var(--espresso);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.best-seller-card > p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.best-seller-card button {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--brown);
+  border-radius: 4px;
+  background: var(--brown);
+  color: var(--bg-card);
+  cursor: pointer;
+}
+
+.best-seller-card button:hover {
+  border-color: var(--espresso);
+  background: var(--espresso);
+}
+
+@media (max-width: 900px) {
+  .best-seller-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .best-sellers {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .best-seller-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .best-seller-card,
+  .best-seller-image img {
+    transition: none;
+  }
+}

@@ -17,6 +17,7 @@
   margin: 0 0 10px;
   font-family: var(--font-serif);
   font-size: 32px;
+  color: var(--bg-light);
 }
 
 .footer-brand p {
